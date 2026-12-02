@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, ManyToMany, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import type CompanyStaff from "./company_staff.entity.js";
 import { Job } from "./job.entity.js";
 
@@ -58,6 +58,8 @@ export default class Company {
   @OneToMany('CompanyStaff', (company_staff: CompanyStaff) => company_staff.company)
   company_staff: CompanyStaff[]
 
+
+  @ManyToMany('CompanyTechnology', (companyTechnology: any) => companyTechnology.companyTechnologies)
 
   @OneToMany('Job', (job: any) => job.company)
   jobs: Job[]
