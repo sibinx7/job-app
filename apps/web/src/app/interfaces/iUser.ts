@@ -6,5 +6,6 @@ export interface IUser {
   role: string;
   isAdmin: boolean;
   profile_image?: string;
+  companyStaff?: any
 
 }

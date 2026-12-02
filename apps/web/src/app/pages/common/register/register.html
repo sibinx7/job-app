@@ -1,8 +1,8 @@
-<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-2">
   <div class="card register-card shadow-sm border-0 rounded-3" style="width: 100%; max-width: 400px;">
-    <div class="card-body register-card-body p-4 p-md-5">
+    <div class="card-body register-card-body p-4 md:p-5">
       <h3 class="text-center mb-2">Welcome Back</h3>
-      <p class="text-muted text-center mb-4">Please create your account</p>
+      <p class="fg-3 text-center mb-4">Please create your account</p>
 
       <form [formGroup]="registerForm" (ngSubmit)="registerSubmit()" [attr.data-bs-validate]="registerForm.invalid">
         <div class="mb-3">
@@ -11,7 +11,7 @@
             required [class.is-invalid]="isInavlid('email')" />
           @if(isInavlid('email')) {
           <div class="invalid-feedback">
-            <p class="text-danger">Email is required and must be a valid email address.</p>
+            <p class="fg-danger">Email is required and must be a valid email address.</p>
           </div>
           }
         </div>
@@ -28,17 +28,17 @@
             [class.is-invalid]="isInavlid('confirmPassword') || registerForm.hasError('passwordMismatch')" />
           @if(registerForm.hasError('passwordMismatch')){
           <div class="invalid-feedback">
-            <p class="text-danger">Passwords do not match</p>
+            <p class="fg-danger">Passwords do not match</p>
           </div>
           }
         </div>
 
-        <button type="submit" class="btn btn-primary w-100" [disabled]="registerForm.invalid && registerForm.dirty">
+        <button type="submit" class="btn btn-solid theme-primary w-100" [disabled]="registerForm.invalid && registerForm.dirty">
           Register
         </button>
       </form>
 
-      <p class="text-center text-muted mt-4 mb-0">
+      <p class="text-center fg-3 mt-4 mb-0">
         Already have an account?
         <a routerLink="/login" href="#" class="text-decoration-none">Login</a>
       </p>

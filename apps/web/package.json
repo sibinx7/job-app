@@ -22,7 +22,7 @@
     "@angular/router": "^22.1.0",
     "@angular/ssr": "^22.1.7",
     "@ngrx/signals": "^22.0.1",
-    "bootstrap": "^5.3.8",
+    "bootstrap": "^6.0.0-alpha.2",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

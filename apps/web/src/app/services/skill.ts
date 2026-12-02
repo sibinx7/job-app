@@ -1,9 +1,11 @@
-import { Service, inject } from '@angular/core';
+import { Injectable, Service, inject } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
 import { AuthStore } from '../auth/auth.store';
 
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 export class Skill {
   private readonly apiURL = environment.apiUrl;
 
