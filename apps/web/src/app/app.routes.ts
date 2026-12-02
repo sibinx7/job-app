@@ -18,6 +18,10 @@ export const routes: Routes = [
     component: About,
   },
   {
+    path: 'ui-kit',
+    loadComponent: () => import('./pages/ui-kit/ui-kit').then((m) => m.UiKit),
+  },
+  {
     path: 'login',
     loadComponent: () => import('./pages/common/login/login').then((m) => m.Login),
   },

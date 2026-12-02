@@ -1,0 +1,250 @@
+<div class="container py-4 d-flex flex-column gap-5">
+  <header>
+    <h1 class="h3">UI kit</h1>
+    <p class="fg-3 mb-0">Bootstrap 6 components as Angular components — <code>src/app/components/ui</code>.</p>
+    @if (log().length) {
+      <p class="small fg-3 mb-0" id="event-log">Events: {{ log().join(' · ') }}</p>
+    }
+  </header>
+
+  <!-- Accordion -->
+  <section class="ui-kit-section" id="accordion">
+    <h2 class="h5">Accordion</h2>
+    <bs-accordion>
+      <details bsAccordionItem title="Accordion item #1" [open]="true">First body.</details>
+      <details bsAccordionItem title="Accordion item #2">Second body.</details>
+      <details bsAccordionItem title="Accordion item #3">Third body.</details>
+    </bs-accordion>
+  </section>
+
+  <!-- Alert -->
+  <section class="ui-kit-section" id="alert">
+    <h2 class="h5">Alert</h2>
+    <div class="d-flex flex-column gap-2">
+      <bs-alert theme="primary">A simple primary alert with <a href="#" class="alert-link">a link</a>.</bs-alert>
+      <bs-alert theme="danger" dismissible (dismissed)="note('alert dismissed')" id="dismissible-alert">
+        Dismissible danger alert.
+      </bs-alert>
+    </div>
+  </section>
+
+  <!-- Avatar + Badge + Chip -->
+  <section class="ui-kit-section" id="avatar">
+    <h2 class="h5">Avatar, badge, chip</h2>
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <bs-avatar theme="primary">SX</bs-avatar>
+      <bs-avatar theme="success" subtle size="lg" status="online">AB</bs-avatar>
+      <bs-avatar-stack size="sm">
+        <bs-avatar theme="secondary">+5</bs-avatar>
+        <bs-avatar theme="accent">B</bs-avatar>
+        <bs-avatar theme="primary">A</bs-avatar>
+      </bs-avatar-stack>
+      <bs-badge>New</bs-badge>
+      <bs-badge theme="success" variant="subtle">Subtle</bs-badge>
+      <bs-badge theme="danger" variant="outline" pill>Outline</bs-badge>
+      @for (chip of chips(); track chip) {
+        <bs-chip dismissible (dismissed)="removeChip(chip)">{{ chip }}</bs-chip>
+      }
+      <button bsChip theme="primary" active>Active chip</button>
+    </div>
+  </section>
+
+  <!-- Breadcrumb -->
+  <section class="ui-kit-section" id="breadcrumb">
+    <h2 class="h5">Breadcrumb</h2>
+    <bs-breadcrumb [items]="[{ label: 'Home', link: '/' }, { label: 'Jobs', link: '/' }, { label: 'Detail' }]" />
+  </section>
+
+  <!-- Buttons -->
+  <section class="ui-kit-section" id="buttons">
+    <h2 class="h5">Buttons, button group, close button</h2>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <button bsButton>Solid</button>
+      <button bsButton variant="outline" theme="secondary">Outline</button>
+      <button bsButton variant="subtle" theme="success">Subtle</button>
+      <button bsButton variant="text">Text</button>
+      <button bsButton styled theme="accent">Styled</button>
+      <button bsButton size="sm" theme="danger">Small</button>
+      <bs-button-group ariaLabel="Group">
+        <button bsButton variant="outline">Left</button>
+        <button bsButton variant="outline">Middle</button>
+        <button bsButton variant="outline">Right</button>
+      </bs-button-group>
+      <button bsCloseButton></button>
+    </div>
+  </section>
+
+  <!-- Card -->
+  <section class="ui-kit-section" id="card">
+    <h2 class="h5">Card</h2>
+    <div class="row g-3">
+      <div class="col-12 md:col-6">
+        <bs-card title="Card title" subtitle="Card subtitle">
+          <div bsCardHeader>Featured</div>
+          <p class="mb-0">Some quick example text.</p>
+          <div bsCardFooter class="fg-3">2 days ago</div>
+        </bs-card>
+      </div>
+      <div class="col-12 md:col-6">
+        <bs-card [body]="false">
+          <ul bsListGroup flush>
+            <li bsListGroupItem active>Active item</li>
+            <li bsListGroupItem>Second item</li>
+            <a bsListGroupItem href="#" (click)="$event.preventDefault()">Action item</a>
+          </ul>
+        </bs-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel -->
+  <section class="ui-kit-section" id="carousel">
+    <h2 class="h5">Carousel</h2>
+    <bs-carousel (slid)="slide.set($event)">
+      @for (n of [1, 2, 3]; track n) {
+        <bs-carousel-item>
+          <div class="d-flex align-items-center justify-content-center bg-subtle-primary fg-primary" style="height: 160px">
+            Slide {{ n }}
+          </div>
+        </bs-carousel-item>
+      }
+    </bs-carousel>
+    <p class="small fg-3 mt-2 mb-0">Current slide: {{ slide() }}</p>
+  </section>
+
+  <!-- Collapse -->
+  <section class="ui-kit-section" id="collapse">
+    <h2 class="h5">Collapse</h2>
+    <button bsButton [bsCollapseToggle]="details" id="collapse-toggle">Toggle details</button>
+    <bs-collapse #details="bsCollapse" [(open)]="collapseOpen">
+      <div class="card card-body mt-2">Collapsible content. open = {{ collapseOpen() }}</div>
+    </bs-collapse>
+  </section>
+
+  <!-- Dialog + Drawer -->
+  <section class="ui-kit-section" id="dialog">
+    <h2 class="h5">Dialog and drawer</h2>
+    <div class="d-flex gap-2">
+      <button bsButton (click)="dlg.show()" id="dialog-open">Open dialog</button>
+      <button bsButton variant="outline" (click)="drawer.show()" id="drawer-open">Open drawer</button>
+    </div>
+    <bs-dialog #dlg="bsDialog" title="Dialog title" [(open)]="dialogOpen" (hidden)="note('dialog hidden')">
+      <p>Dialog body. open = {{ dialogOpen() }}</p>
+      <div bsDialogFooter>
+        <button bsButton theme="secondary" (click)="dlg.hide()">Close</button>
+        <button bsButton (click)="note('saved'); dlg.hide()">Save</button>
+      </div>
+    </bs-dialog>
+    <bs-drawer #drawer="bsDrawer" title="Filters" placement="end">
+      <p>Drawer content.</p>
+    </bs-drawer>
+  </section>
+
+  <!-- Menu -->
+  <section class="ui-kit-section" id="menu">
+    <h2 class="h5">Menu</h2>
+    <button bsButton bsMenuToggle id="menu-toggle">Open menu</button>
+    <bs-menu>
+      <h6 bsMenuHeader>Account</h6>
+      <a bsMenuItem routerLink="/">Home</a>
+      <button bsMenuItem (click)="note('menu action')">Action</button>
+      <hr bsMenuDivider />
+      <button bsMenuItem theme="danger">Delete</button>
+    </bs-menu>
+  </section>
+
+  <!-- Nav + Tabs + Nav overflow -->
+  <section class="ui-kit-section" id="nav">
+    <h2 class="h5">Nav, tabs, nav overflow</h2>
+    <ul bsNav="underline" class="mb-3">
+      <li bsNavItem><a bsNavLink active href="#">Active</a></li>
+      <li bsNavItem><a bsNavLink href="#">Link</a></li>
+      <li bsNavItem><a bsNavLink disabled>Disabled</a></li>
+    </ul>
+    <bs-tabs [(selectedIndex)]="tab">
+      <bs-tab title="Profile">Profile pane.</bs-tab>
+      <bs-tab title="Settings">Settings pane.</bs-tab>
+      <bs-tab title="Disabled" disabled>Never shown.</bs-tab>
+    </bs-tabs>
+    <div style="max-width: 320px" class="mt-3">
+      <bs-nav-overflow>
+        <ul bsNav="pills">
+          <li bsNavItem><a bsNavLink active href="#">Home</a></li>
+          <li bsNavItem><a bsNavLink href="#">Dashboard</a></li>
+          <li bsNavItem><a bsNavLink href="#">Orders</a></li>
+          <li bsNavItem><a bsNavLink href="#">Products</a></li>
+          <li bsNavItem><a bsNavLink href="#">Customers</a></li>
+          <li bsNavItem><a bsNavLink href="#">Reports</a></li>
+        </ul>
+      </bs-nav-overflow>
+    </div>
+  </section>
+
+  <!-- Pagination + Stepper -->
+  <section class="ui-kit-section" id="pagination">
+    <h2 class="h5">Pagination and stepper</h2>
+    <bs-pagination [totalPages]="20" [(page)]="page" />
+    <p class="small fg-3">Page {{ page() }}</p>
+    <bs-stepper [steps]="['Account', 'Profile', 'Review', 'Done']" [(active)]="step" horizontal clickable />
+  </section>
+
+  <!-- Progress, spinner, placeholder -->
+  <section class="ui-kit-section" id="progress">
+    <h2 class="h5">Progress, spinner, placeholder</h2>
+    <bs-progress [value]="progress()" showValue ariaLabel="Upload" class="mb-2" />
+    <bs-progress [value]="70" theme="success" striped animated ariaLabel="Striped" class="mb-3" />
+    <div class="d-flex gap-3 align-items-center mb-3">
+      <bs-spinner />
+      <bs-spinner size="2rem" theme="primary" />
+      <bs-spinner type="grow" theme="success" />
+      <bs-spinner small theme="danger" />
+    </div>
+    <p class="placeholder-wave mb-0">
+      <bs-placeholder [width]="7" /> <bs-placeholder [width]="4" /> <bs-placeholder [width]="6" size="lg" />
+    </p>
+  </section>
+
+  <!-- Tooltip + Popover + Toggler -->
+  <section class="ui-kit-section" id="tooltip">
+    <h2 class="h5">Tooltip, popover, toggler</h2>
+    <div class="d-flex gap-2 align-items-center">
+      <button bsButton variant="outline" bsTooltip="Tooltip text" id="tooltip-btn">Hover me</button>
+      <button bsButton variant="outline" bsPopover="Popover body text" bsPopoverTitle="Popover" id="popover-btn">
+        Click me
+      </button>
+      <div class="p-2 rounded border" bsToggler="bg-subtle-info" id="toggler-box">Click to toggle highlight</div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <section class="ui-kit-section" id="toast">
+    <h2 class="h5">Toast</h2>
+    <div class="d-flex gap-2 mb-3">
+      <button bsButton (click)="toastOpen.set(true)" id="toast-inline">Show inline toast</button>
+      <button bsButton theme="success" (click)="notify()" id="toast-service">Show service toast</button>
+    </div>
+    <bs-toast-container placement="static">
+      <bs-toast title="Inline toast" subtitle="now" [(open)]="toastOpen" [autohide]="false">Hello from a toast.</bs-toast>
+    </bs-toast-container>
+  </section>
+
+  <!-- Scrollspy -->
+  <section class="ui-kit-section" id="scrollspy">
+    <h2 class="h5">Scrollspy</h2>
+    <nav id="spy-nav" class="mb-2">
+      <ul bsNav="pills">
+        <li bsNavItem><a bsNavLink href="#spy-1">First</a></li>
+        <li bsNavItem><a bsNavLink href="#spy-2">Second</a></li>
+        <li bsNavItem><a bsNavLink href="#spy-3">Third</a></li>
+      </ul>
+    </nav>
+    <div bsScrollspy="#spy-nav" smoothScroll class="scrollspy-demo bg-1 p-3 rounded-2" tabindex="0">
+      @for (n of [1, 2, 3]; track n) {
+        <h4 [id]="'spy-' + n">Section {{ n }}</h4>
+        <p style="height: 160px">Scroll to see the nav update.</p>
+      }
+    </div>
+  </section>
+</div>
+
+<bs-toaster />
