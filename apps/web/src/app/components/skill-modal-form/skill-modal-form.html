@@ -1,48 +1,80 @@
-<dialog class="dialog" id="addSkillsDialog" aria-labelledby="addSkillsDialogLabel">
 
-  <form [formGroup]="skinForm" (ngSubmit)="handleSkillSubmit()" data-bs-validate
+<dialog #addSkillsDialog
+        class="dialog"
+        id="addSkillsDialog"
+        aria-labelledby="addSkillsDialogLabel">
+  <form [formGroup]="skillForm"
+        (ngSubmit)="handleSkillSubmit()"
+        data-bs-validate
         novalidate>
     <div class="dialog-header">
       <h1 class="dialog-title" id="addSkillsDialogLabel">
         Add new Skills
       </h1>
 
-      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close">
-      </button>
+      <button type="button"
+              class="btn-close"
+              aria-label="Close"
+              (click)="close()"></button>
     </div>
 
     <div class="dialog-body">
+
       <div class="row mb-2">
         <div class="form-field">
           <label for="skillType" class="form-label">Skill Type</label>
-          <select class="form-control" name="skillType" formControlName="skillType">
+
+          <select id="skillType" required
+                  class="form-control" [aria-invalid]="skillForm.get('skillType')?.invalid"
+                  formControlName="skillType">
             <option [ngValue]="" disabled>Select Skill Type</option>
-            @for (skill of skillTypeOptions; track skill.key){
-              <option [ngValue]="skill.key">{{ skill.value}}</option>
+
+            @for (skill of skillTypeOptions; track skill.key) {
+            <option [ngValue]="skill.key">
+              {{ skill.value }}
+            </option>
             }
           </select>
-          <div [generalFormError]="skinForm.get('skillType')" [controlSubmitted]="skillFormSubmitted" label="Skill Type"></div>
+
+          <div [generalFormError]="skillForm.get('skillType')" class="invalid-feedback"
+               label="Skill Type"></div>
         </div>
       </div>
 
       <div class="row mb-2">
         <div class="form-field">
           <label for="skillName" class="form-label">Skill Name</label>
-          <input name="skillName" type="text" class="form-control" formControlName="skillName">
-          <div  [generalFormError]="skinForm.get('skillName')" [controlSubmitted]="skillFormSubmitted" label="Skill Name"></div>
+
+          <input id="skillName"
+                 type="text" required
+                 class="form-control" [aria-invalid]="skillForm.get('skillName')?.invalid"
+                 formControlName="skillName" />
+
+          <div [generalFormError]="skillForm.get('skillName')" class="invalid-feedback"
+               label="Skill Name"></div>
         </div>
       </div>
+
       <div class="row mb-2">
         <div class="form-field">
           <label for="skillDescription">Skill Description</label>
-          <textarea name="skillDescription" class="form-control" formControlName="skillDescription"></textarea>
-          <div [generalFormError]="skinForm.get('skillDescription')" [controlSubmitted]="skillFormSubmitted" label="Skill Description"></div>
+
+
+          <textarea id="skillDescription" required
+                    class="form-control" [aria-invalid]="skillForm.get('skillDescription')?.invalid"
+                    formControlName="skillDescription"></textarea>
+
+          <div [generalFormError]="skillForm.get('skillDescription')" class="invalid-feedback"
+               label="Skill Description"></div>
         </div>
       </div>
+
     </div>
 
     <div class="dialog-footer">
-      <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">
+      <button type="button"
+              class="btn-solid theme-secondary"
+              (click)="close()">
         Close
       </button>
 
@@ -51,5 +83,4 @@
       </button>
     </div>
   </form>
-
 </dialog>
