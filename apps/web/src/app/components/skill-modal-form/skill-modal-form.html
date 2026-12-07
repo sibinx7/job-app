@@ -1,6 +1,7 @@
 <dialog class="dialog" id="addSkillsDialog" aria-labelledby="addSkillsDialogLabel">
 
-  <form>
+  <form [formGroup]="skinForm" (ngSubmit)="handleSkillSubmit()" data-bs-validate
+        novalidate>
     <div class="dialog-header">
       <h1 class="dialog-title" id="addSkillsDialogLabel">
         Add new Skills
@@ -12,11 +13,31 @@
 
     <div class="dialog-body">
       <div class="row mb-2">
-
+        <div class="form-field">
+          <label for="skillType" class="form-label">Skill Type</label>
+          <select class="form-control" name="skillType" formControlName="skillType">
+            <option [ngValue]="" disabled>Select Skill Type</option>
+            @for (skill of skillTypeOptions; track skill.key){
+              <option [ngValue]="skill.key">{{ skill.value}}</option>
+            }
+          </select>
+          <div [generalFormError]="skinForm.get('skillType')" [controlSubmitted]="skillFormSubmitted" label="Skill Type"></div>
+        </div>
       </div>
 
       <div class="row mb-2">
-
+        <div class="form-field">
+          <label for="skillName" class="form-label">Skill Name</label>
+          <input name="skillName" type="text" class="form-control" formControlName="skillName">
+          <div  [generalFormError]="skinForm.get('skillName')" [controlSubmitted]="skillFormSubmitted" label="Skill Name"></div>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="form-field">
+          <label for="skillDescription">Skill Description</label>
+          <textarea name="skillDescription" class="form-control" formControlName="skillDescription"></textarea>
+          <div [generalFormError]="skinForm.get('skillDescription')" [controlSubmitted]="skillFormSubmitted" label="Skill Description"></div>
+        </div>
       </div>
     </div>
 
